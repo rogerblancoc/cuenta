@@ -6,6 +6,8 @@ const Logic = (() => {
   const validCount = n => Number.isInteger(n) && n >= MIN && n <= MAX;
   const WINE = [0, 30, 60, 120, 180, 240]; // total del grup segons quantes cartes té (màx. 5)
   const CAKE = 40;
+  const PRICES = [10, 20, 30, 40, 50, 60, 70, 100]; // cap tapa val 80€ ni 90€
+  const BURNT = [0, -10, -20, -30, -40, -50, -60, -70];
   const TAPAS = ['carne', 'pescado', 'verdura'];
 
   const emptyBill = () => ({ items: [], wine: 0, tip: 0, cake: false });
@@ -39,6 +41,6 @@ const Logic = (() => {
   const isOver = b => b.some(x => x <= 0);
   const winners = b => b.map((x, i) => i).filter(i => b[i] === Math.max(...b));
 
-  return { MIN, MAX, savings, validCount, CAKE, TAPAS, emptyBill, isEmpty, wineTotal, tipValue, rawTotal, billTotal, split, budgets, isOver, winners };
+  return { PRICES, BURNT, MIN, MAX, savings, validCount, CAKE, TAPAS, emptyBill, isEmpty, wineTotal, tipValue, rawTotal, billTotal, split, budgets, isOver, winners };
 })();
 if (typeof module !== 'undefined') module.exports = Logic;

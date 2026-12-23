@@ -116,7 +116,7 @@ dialog[open]{display:grid;gap:14px}dialog::backdrop{background:#15120fa6}
 .tab{min-height:46px;border:4px solid var(--ink);border-radius:11px;background:var(--c);font-weight:900;padding:0 2px;font-size:.97rem}
 .tab.quemado,.key.quemado{color:#fff}
 .tab[aria-pressed=false]{background:var(--paper);color:var(--ink);box-shadow:inset 0 -7px 0 var(--c)}
-.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .key{min-height:52px;border:4px solid var(--ink);border-radius:11px;background:var(--brush) 0 0/300px,var(--c);font:1.050rem/1 var(--display);padding:0}
 .extras{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .extras .key{font-size:1rem}.extras small{display:block;font:900 .82rem var(--body);margin-top:3px}

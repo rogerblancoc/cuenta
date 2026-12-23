@@ -38,8 +38,14 @@ const Art = (() => {
   const pernil = `<ellipse cx="60" cy="56" rx="56" ry="31" fill="${W}"/>` + Array.from({ length: 12 }, (_, i) => {
       const t = i * Math.PI / 6; return g(60 + 35 * Math.cos(t), 56 + 18 * Math.sin(t), 0, `<ellipse rx="15" ry="9" fill="#cf3a2c"/><path d="M-8-1q8-5 16 0" stroke="#fbd9cb" stroke-width="2.400"/>`); }).join('')
     + each([[48, 52], [72, 52], [60, 62]], (x, y) => g(x, y, 0, `<ellipse rx="15" ry="9" fill="#b82c25"/><path d="M-8 0q8-5 16 0" stroke="#fbd9cb" stroke-width="2.400"/>`));
+  const tripe = (x, y, r) => g(x, y, r, `<path d="M-12-3q4-7 12-5t12 4q2 7-5 9t-13 1q-8-2-6-9z" fill="#f4dcae"/><path d="M-6-2h.1M0-4h.1M6-2h.1M-4 3h.1M3 3h.1" stroke="#b98a4e" stroke-width="3"/>`);
+  const chickpea = (x, y) => `<circle cx="${x}" cy="${y}" r="4.500" fill="#e9b34c" stroke-width="1.500"/>`;
+  const callos = plate(B) + `<path d="M20 44h80q-3 27-24 30H44Q23 71 20 44z" fill="#8e4322"/><ellipse cx="60" cy="44" rx="40" ry="15" fill="#d9541f"/>` + tripe(41, 41, -8) + tripe(77, 40, 10) + tripe(58, 49, 4)
+    + g(59, 36, 0, `<ellipse rx="9" ry="6" fill="#a82a1c"/><path d="M-4-1h1M2-2h1M0 2h1" stroke="#f6b9a0"/>`) + each([[31, 47], [79, 50], [91, 44], [43, 51]], chickpea) + `<path d="M10 47h10M100 47h10" stroke-width="6"/><path d="M31 58q3 8 9 10" stroke="#d98a5e"/><path d="M48 21q-5-5 0-9M66 21q-5-5 0-9" stroke-width="1.800"/>`;
 
   /* Peix: vaixella verda */
+  const mussel = (x, y, r) => g(x, y, r, `<path d="M-19 2Q-15-15 3-15q17 1 17 14-6 13-22 11-13-2-17-8z" fill="#232a44"/><path d="M-13 1Q-9-10 3-10q12 1 12 9-5 8-16 7-9-1-12-5z" fill="#c9cfe6" stroke-width="1.500"/><path d="M-8 0q3-7 11-6 8 1 8 5-4 5-11 4-6 0-8-3z" fill="#f08a34" stroke-width="1.500"/><path d="M-3-1q4-2 8 0" stroke="#a5501a" stroke-width="1.500"/>`);
+  const musclos = plate(G) + mussel(45, 37, -14) + mussel(77, 37, 12) + mussel(33, 57, 6) + mussel(88, 57, -10) + mussel(60, 62, 0) + lemon(60, 41, 8);
   const sardines = plate(G) + fish(58, 60, 8) + fish(62, 49, -4) + fish(57, 39, -14) + `<path d="M92 47a13 13 0 0 1-22 14z" fill="#f7d63f"/>`;
   const ring = (x, y, r) => g(x, y, r, `<path d="M-16 0a16 11 0 1 0 32 0a16 11 0 1 0-32 0zM-7 0a7 4 0 1 1 14 0a7 4 0 1 1-14 0z" fill="#eeb04a" fill-rule="evenodd"/><path d="M-12-3h1M-4-8h1M9-5h1M11 3h1M-9 5h1M3 8h1" stroke="#a5661a"/>`);
   const calamars = plate(G) + each([[36, 53, -8], [84, 55, 12], [60, 64, 0], [48, 38, 14], [74, 39, -12]], ring) + lemon(98, 66, -30);
@@ -74,8 +80,8 @@ const Art = (() => {
 
   // Totes les cartes conegudes del joc, cadascuna amb el color de la seva carta.
   const dishes = [
-    ...Object.entries({ xorico, croquetes, mandonguilles, pinxo, botifarra, cua, pernil }).map(([name, d]) => ({ name, color: 'naranja', art: svg(d) })),
-    ...Object.entries({ sardines, calamars, xipirons, anxova, pop, gambes, percebes }).map(([name, d]) => ({ name, color: 'azul', art: svg(d) })),
+    ...Object.entries({ xorico, croquetes, mandonguilles, pinxo, botifarra, callos, cua, pernil }).map(([name, d]) => ({ name, color: 'naranja', art: svg(d) })),
+    ...Object.entries({ musclos, sardines, calamars, xipirons, anxova, pop, gambes, percebes }).map(([name, d]) => ({ name, color: 'azul', art: svg(d) })),
     ...Object.entries({ olives, gaspatxo, braves, truita, pebrots, russa, alberginies, formatges }).map(([name, d]) => ({ name, color: 'verde', art: svg(d) })),
     { name: 'vi', color: 'turquesa', art: vi }, { name: 'pastis', color: 'rosa', art: pastis }, { name: 'cafe', color: 'blanca', art: cafe },
     { name: 'cremat', color: 'quemado', art: svg(cremat) }, { name: 'wc', color: 'negra', art: svg(wc) },

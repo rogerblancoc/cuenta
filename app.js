@@ -85,7 +85,7 @@ const screens = {
       <p class="total"><span>Total${raw < 0 ? ' (convida la casa)' : ''}</span><b>${eur(L.billTotal(B))}</b></p></section>
     <div class="tabs" role="group" aria-label="Tipus de tapa">${Object.entries(TYPE).map(([k, n]) =>
       `<button class="tab ${k}" data-do="tab" data-v="${k}" ${pressed(S.tab === k)}>${n}</button>`).join('')}</div>
-    <div class="keys">${Array.from({ length: 10 }, (_, i) => q ? -10 * i : 10 * (i + 1)).map(p =>
+    <div class="keys">${(q ? L.BURNT : L.PRICES).map(p =>
       `<button class="key ${S.tab}" data-do="add" data-v="${p}" aria-label="Afegir ${TYPE[S.tab]} ${eur(p)}">${eur(p)}</button>`).join('')}</div>
     <div class="extras">
       <button class="key turquesa" data-do="wine">Vi<small>${L.wineTotal(B.wine + 1) - L.wineTotal(B.wine)}€ més</small></button>
