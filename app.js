@@ -5,16 +5,19 @@ const live = document.getElementById('live');
 const TYPE = { carne: 'Carn', pescado: 'Peix', verdura: 'Verdura', quemado: 'Cremat' };
 const L = Logic;
 
-const fresh = () => ({ screen: 'home', count: 4, names: [], rounds: [], bill: L.emptyBill(), tab: 'carne', pay: newPay() });
+const fresh = () => ({ screen: 'home', count: 4, names: [], rounds: [], bill: L.emptyBill(), tab: 'carne', pay: newPay(), art: shuffle() });
 const newPay = () => ({ payer: null, mode: 'solo', friend: null, birthday: null, away: [] });
 
-let S = load();
-let error = '', justPaid = false;
+let S, error = '', justPaid = false;
 
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.screen && L.validCount(s.count)) return { ...fresh(), ...s };
+    if (s && s.screen && L.validCount(s.count)) {
+      const all = { ...fresh(), ...s };
+      if (all.art.length !== Art.dishes.length) all.art = shuffle();
+      return all;
+    }
   } catch { /* sense emmagatzematge o dades trencades: comencem de zero */ }
   return fresh();
 }
@@ -23,8 +26,13 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { 
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const eur = n => `${n < 0 ? '−' : ''}${Math.abs(n)}€`;
 const list = a => new Intl.ListFormat('ca').format(a);
-// A partir del novè jugador es repeteix el color, però amb un altre plat.
-const dish = i => ({ color: Art.dishes[i % 8].color, art: Art.dishes[(i + 3 * Math.floor(i / 8)) % 8].art });
+const dish = i => Art.dishes[S.art[i]];
+// Baralla els plats: cada jugador rep el del seu lloc, i no se'n repeteix cap.
+const shuffle = () => {
+  const a = Art.dishes.map((_, i) => i);
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+};
 const money = () => L.budgets(S.count, S.rounds);
 const pressed = b => `aria-pressed="${!!b}"`;
 
@@ -90,7 +98,7 @@ const screens = {
   pay: () => {
     const P = S.pay, total = L.billTotal(S.bill), b = money(), all = S.names.map((_, i) => i);
     const cake = S.bill.cake, sh = shares();
-    const person = (i, act, on, off) => `<button class="person ${dish(i).color}" data-do="${act}" data-v="${i}" ${pressed(on)} ${off ? 'disabled' : ''}><span class="dot"></span><span class="t"><b>${esc(S.names[i])}</b>${off || eur(b[i])}</span><span class="tick" aria-hidden="true">✓</span></button>`;
+    const person = (i, act, on, off) => `<button class="person ${dish(i).color}" data-do="${act}" data-v="${i}" ${pressed(on)} ${off ? 'disabled' : ''}><span class="mini">${dish(i).art}</span><span class="t"><b>${esc(S.names[i])}</b>${off || eur(b[i])}</span><span class="tick" aria-hidden="true">✓</span></button>`;
     const bday = i => cake && P.birthday === i ? 'Fa anys' : '';
     const ask = (id, title, html, hint = '') => `<section class="ask" aria-labelledby="${id}"><h2 id="${id}">${title}</h2>${hint ? `<p>${hint}</p>` : ''}${html}</section>`;
     const mode = (k, n, d) => `<button class="card mode" data-do="mode" data-v="${k}" ${pressed(P.mode === k)}>${n}<small>${d}</small></button>`;
@@ -208,7 +216,7 @@ const actions = {
   },
   resetYes: () => { ask.close(); S = { ...fresh(), count: S.count, names: S.names }; },
   resetNo: () => { ask.close(); },
-  rematch: () => { S.rounds = []; go('table'); },
+  rematch: () => { S.rounds = []; S.art = shuffle(); go('table'); },
 };
 
 function render() {
@@ -261,4 +269,5 @@ app.addEventListener('keydown', e => {
   const next = app.querySelector(`[data-name="${+e.target.dataset.name + 1}"]`);
   next ? next.focus() : e.target.blur();
 });
+S = load();
 render();
