@@ -134,11 +134,19 @@ const screens = {
   },
 };
 
+// Color de la barra: verd amb tots els estalvis, ambre a la meitat i vermell a prop de zero.
+const barColor = left => {
+  const RED = [7, 69, 51], AMBER = [40, 87, 55], GREEN = [109, 45, 42];
+  const [from, to, t] = left < .5 ? [RED, AMBER, left * 2] : [AMBER, GREEN, left * 2 - 1];
+  const [h, s, l] = from.map((v, k) => Math.round(v + (to[k] - v) * t));
+  return `hsl(${h} ${s}% ${l}%)`;
+};
 const seat = (i, x, last) => {
+  const left = Math.max(0, x / L.savings(S.count));
   const paid = last && last.shares[i];
   return `<article class="card seat ${dish(i).color}"><span class="corner">${eur(x)}</span>${paid ? `<span class="delta">${eur(-paid)}</span>` : ''}
     <div class="pic">${dish(i).art}</div><h2 class="name">${esc(S.names[i])}</h2>
-    <div class="bar" aria-hidden="true"><i style="width:${Math.max(0, x / L.savings(S.count) * 100)}%"></i></div></article>`;
+    <div class="bar" aria-hidden="true"><i style="width:${left * 100}%;background:${barColor(left)}"></i></div></article>`;
 };
 
 const MODE = { solo: 'ho paga tot', medias: 'a mitges', pachas: 'a escot' };
