@@ -47,3 +47,7 @@ In the repository, go to **Settings → Pages → Deploy from a branch** and cho
 ## Credits
 
 La Cuenta is a game by Litus Carreras, illustrated by Ariadna Altimira and published by 2 Tomatoes Games. This is an unofficial project, and its drawings were made for this site.
+
+## License
+
+[GNU General Public License v3.0](LICENSE). The fonts in `fonts/` keep their own SIL Open Font License.
