@@ -39,8 +39,10 @@ const Logic = (() => {
       savings(count) - rounds.reduce((s, r) => s + (r.shares[i] || 0), 0));
 
   const isOver = b => b.some(x => x <= 0);
+  // De més a menys estalvis; els empats es queden en l'ordre de la taula.
+  const ranking = b => b.map((x, i) => i).sort((x, y) => b[y] - b[x]);
   const winners = b => b.map((x, i) => i).filter(i => b[i] === Math.max(...b));
 
-  return { PRICES, BURNT, MIN, MAX, savings, validCount, CAKE, TAPAS, emptyBill, isEmpty, wineTotal, tipValue, rawTotal, billTotal, split, budgets, isOver, winners };
+  return { PRICES, BURNT, MIN, MAX, savings, validCount, CAKE, TAPAS, emptyBill, isEmpty, wineTotal, tipValue, rawTotal, billTotal, split, budgets, isOver, ranking, winners };
 })();
 if (typeof module !== 'undefined') module.exports = Logic;

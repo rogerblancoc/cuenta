@@ -64,7 +64,7 @@ const screens = {
     return `<div class="screen">
     <header class="top"><h1>Ronda ${S.rounds.length + 1}</h1></header>
     <p class="note">${last ? `Comença <b>${esc(S.names[last.payer])}</b>, que ha pagat l'última.` : "Comença qui hagi pagat un compte més recentment."} Jugueu la ronda i, quan algú demani el compte, apunteu-lo aquí.</p>
-    <section class="table ${justPaid ? 'new' : ''}" aria-label="Estalvis">${b.map((x, i) => seat(i, x, last)).join('')}</section>
+    <section class="table ${justPaid ? 'new' : ''}" aria-label="Estalvis">${L.ranking(b).map(i => seat(i, b[i], last)).join('')}</section>
     ${history()}
     <div class="links">${last ? '<button class="link" data-do="undo">Corregir l\'últim compte</button>' : ''}<button class="link" data-do="reset">Partida nova</button></div>
     <div class="foot"><button class="btn" data-do="go" data-v="bill">El compte, si us plau!</button></div>
@@ -120,13 +120,12 @@ const screens = {
 
   end: () => {
     const b = money(), w = L.winners(b), broke = S.names.filter((_, i) => b[i] <= 0).map(esc);
-    const rank = b.map((x, i) => i).sort((x, y) => b[y] - b[x]);
     return `<div class="screen">
     <section class="card winner ${dish(w[0]).color}"><span class="corner">${eur(b[w[0]])}</span><div class="pic">${dish(w[0]).art}</div>
       <h1>${w.length > 1 ? `Empat entre ${list(w.map(i => esc(S.names[i])))}` : `Guanya ${esc(S.names[w[0]])}!`}</h1>
       ${w.length > 1 ? '<p>Guanya qui porti més diners a la butxaca ara mateix.</p>' : ''}</section>
     <h2>${list(broke)} ${broke.length > 1 ? 'perden: s\'han' : 'perd: s\'ha'} quedat sense estalvis</h2>
-    <section class="receipt" aria-label="Classificació"><ol class="shares">${rank.map(i => `<li><span>${esc(S.names[i])}</span><b>${eur(b[i])}</b></li>`).join('')}</ol></section>
+    <section class="receipt" aria-label="Classificació"><ol class="shares">${L.ranking(b).map(i => `<li><span>${esc(S.names[i])}</span><b>${eur(b[i])}</b></li>`).join('')}</ol></section>
     ${history()}
     <div class="links"><button class="link" data-do="undo">Corregir l'últim compte</button><button class="link" data-do="reset">Canviar jugadors</button></div>
     <div class="foot"><button class="btn" data-do="rematch">Jugar la revenja</button></div>
